@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<!-- Contribute to dezoomify on https://github.com/dezoomify/dezoomify !-->
-
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://static.cloudflareinsights.com">
-  <title>Dezoomify</title>
+  <title>Legacy Dezoomify (archived)</title>
   <link rel="stylesheet" media="screen" href="style.css">
   <meta name="application-name" content="Dezoomify">
   <meta name="description" content="Download zoomable images from websites using Zoomify, Deep Zoom, and other.">
   <link rel="icon" href="favicon.png">
   <link rel="author" href="https://github.com/lovasoa/">
-  <link rel="canonical" href="https://dezoomify.ophir.dev/legacy/">
-  <meta property="og:url" content="https://dezoomify.ophir.dev/legacy/" />
-  <meta property="og:image" content="https://dezoomify.ophir.dev/legacy/cover.png" />
+  <link rel="canonical" href="https://dezoomify-legacy.ophir.dev/">
+  <meta property="og:url" content="https://dezoomify-legacy.ophir.dev/" />
+  <meta property="og:image" content="https://dezoomify-legacy.ophir.dev/cover.png" />
   <meta name="referrer" content="same-origin">
 </head>
 
@@ -40,9 +38,14 @@
     <canvas id="rendering-canvas" width="0" height="0"></canvas>
   </div>
   <main id="status">
+    <aside class="archive-notice" aria-labelledby="archive-title">
+      <h2 id="archive-title">Legacy Dezoomify is archived</h2>
+      <p>This version is no longer maintained.</p>
+      <a href="https://dezoomify.ophir.dev/">Open current Dezoomify</a>
+    </aside>
     <form id="urlform" action="#">
       <div id="description">
-        <h1>Dezoomify <img src="icon.svg" alt="" width="20" height="20" /></h1>
+        <h1>Legacy Dezoomify <img src="icon.svg" alt="" width="20" height="20" /></h1>
         <p>
           <strong>Dezoomify</strong> allows you to download
           <abbr title="Large images in which you can navigate inside a webpage.">
@@ -56,12 +59,12 @@
           If it doesn't work, read our
           <a href="https://github.com/dezoomify/dezoomify/wiki/Dezoomify-FAQ">FAQ</a>.
           If you want more information, read our
-          <a href="https://github.com/dezoomify/dezoomify#dezoomify">project page</a>.
+          <a href="https://github.com/dezoomify/dezoomify-legacy">archive repository</a>.
         </p>
 
         <p id="licenseinfo">
           This script is released under the <a href="http://www.gnu.org/licenses/gpl.html">GPL</a>.
-          <a href="http://github.com/dezoomify/dezoomify">See the source code</a>.
+          <a href="https://github.com/dezoomify/dezoomify-legacy">See the source code</a>.
           <a href="https://github.com/dezoomify/dezoomify/wiki/Legal-concerns">We decline any responsibility for an
             illegal use of this software</a>.
         </p>
@@ -126,31 +129,7 @@
           see our <a href='https://github.com/dezoomify/dezoomify/wiki/Very-large-images'>advices for large images</a>.
         </p>
 
-        <p>
-          Dezoomify also has a github bug tracker, where you can interact with other users
-          as well as with me, the developer, if you create a free github account :
-        <ul>
-          <li>
-            <a href="https://github.com/dezoomify/dezoomify/issues?q=" id="gh-search">search for issues similar to
-              yours</a>:
-            maybe someone already managed to download images from your website and explained how.
-          </li>
-          <li>
-            <a href="https://github.com/dezoomify/dezoomify/issues/new?template=1_bug_report.md">report a bug</a>
-            if you think this is an issue with dezoomify itself.
-            Use this link only if the image is in a format that is supported by dezoomify, yet it doesn't open
-            correctly. I try to fix bugs in dezoomify in a timely manner.
-          </li>
-          <li>
-            <a href="https://github.com/dezoomify/dezoomify/issues/new" id="gh-open-issue">ask for support with this
-              particular site</a>:
-            I do not have a lot of time to allocate to dezoomify, but sometimes, I add support for new websites.
-            You can also <a href="https://ophir.dev/">contact me</a> if you want paid personalized support.
-          </li>
-        </ul>
-        If you decide to write something on the bug tracker, then please
-        be polite, try to explain your issue in details in english, and include the technical details below.
-        </p>
+        <p>Try the same image in <a href="https://dezoomify.ophir.dev/">current Dezoomify</a>.</p>
       </div>
       <div id="errormsg">
         <p>
@@ -166,15 +145,6 @@
       </div>
     </div>
 
-    <aside id="popup" aria-labelledby="popup-title" hidden>
-      <button type="button" aria-label="Close" title="Close">×</button>
-      <strong id="popup-title">Legacy Dezoomify is going away</strong>
-      <p>
-        Try the <a href="/">new version</a>. If you run into an issue, please
-        <a href="https://github.com/dezoomify/dezoomify/issues/new?template=1_bug_report.md">report it on GitHub</a>
-        so we can fix it. If it worked in the legacy version, we’ll prioritize the fix.
-      </p>
-    </aside>
   </main>
 
   <script type="text/javascript" src="zoommanager.js"></script>

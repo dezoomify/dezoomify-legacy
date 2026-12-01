@@ -91,24 +91,6 @@ UI.error = function (errmsg) {
 	document.getElementById("error-img").src = error_img;
 	if (errmsg) {
 		document.getElementById("errormsg").textContent = errmsg;
-		var urltxt = document.getElementById("url").value;
-		try {
-			var url = new URL(urltxt);
-		} catch (e) { // not a valid URL
-			var url = new URL("invalid://invalid?source=" + urltxt);
-		}
-		document.getElementById("gh-search").href =
-			"https://github.com/dezoomify/dezoomify/issues?q=" +
-			encodeURIComponent(url.host);
-		document.getElementById("gh-open-issue").href =
-			"https://github.com/dezoomify/dezoomify/issues/new" +
-			"?labels=" + "new%20site%20support" +
-			"&title=" + encodeURIComponent(url.host) +
-			"&body=" + encodeURIComponent(
-				"Hello everyone,\n\n I am having issues when trying to download " + url +
-				"\n\nDezoomify reports:\n\n```\n" + errmsg + "\n```\n" +
-				"I don't understand this message. Can someone please help me ?"
-			);
 	}
 };
 

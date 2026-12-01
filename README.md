@@ -1,6 +1,10 @@
-# Legacy Dezoomify
+# Legacy Dezoomify (archived)
 
-[![Dezoomify cover image](./cover.png)](https://dezoomify.ophir.dev/legacy/)
+This version is no longer maintained. Use [current Dezoomify](https://dezoomify.ophir.dev/)
+for downloads and support. The [archived website](https://dezoomify-legacy.ophir.dev/)
+is still available.
+
+[![Dezoomify cover image](./cover.png)](https://dezoomify-legacy.ophir.dev/)
 
 ## Download zoomable images
 
@@ -11,17 +15,14 @@ It takes as input the URL of a a zoomable image and gives as output an image tha
 In order to find the URL of the zoomable that dezoomify requires, you can install the [**dezoomify browser extension**](https://github.com/dezoomify/dezoomify-extension/#dezoomify-extension). Alternatively, you can also try to [find the zoomable image URL yourself](https://github.com/dezoomify/dezoomify/wiki/Dezoomify-FAQ).
 
 ## Try it
-If you are not interested in the source code and just want to assemble tiles of (dezoomify) a zoomify-powered image, go there : [**unzoomify an image**](https://dezoomify.ophir.dev/legacy/)
+Open the [archived website](https://dezoomify-legacy.ophir.dev/) to use this version.
 
 ## Troubleshooting
 #### FAQ
 If you have problems while downloading an image, then read the **[FAQ](https://github.com/dezoomify/dezoomify/wiki/Dezoomify-FAQ)**.
 #### Reporting issues
-Your bug reports and feature requests are welcome!
-Please go the the [Github issue page of the project](https://github.com/dezoomify/dezoomify/issues),
-and explain your problem.
-Please be clear, and give the URL of the page containing the image dezoomify
-failed to process.
+Try the image in [current Dezoomify](https://dezoomify.ophir.dev/) and follow
+its [troubleshooting guide](https://dezoomify.ophir.dev/help/troubleshooting).
 
 ## Supported zoomable image formats
 The following formats are supported by dezoomify:
@@ -101,10 +102,12 @@ This script on wikimedia : [Zoomify in the help about zoomable Images on wikimed
 
 The browser app is static, but it expects a `/proxy` endpoint. Cloudflare Pages serves [functions/proxy.js](functions/proxy.js) at that route. The deterministic test server in [tests/fixture-server.js](tests/fixture-server.js) also provides a fixture-backed `/proxy` route for local tests.
 
-Run deterministic tests from [tests](tests):
+Install test dependencies with `npm ci` in [tests](tests) and [node-app](node-app).
+Run the deterministic tests from [tests](tests):
 
 ```sh
 npm test
+npm run test:node-cli
 ```
 
 Run live compatibility checks manually:
@@ -114,6 +117,12 @@ npm run test:live
 ```
 
 Live compatibility tests intentionally touch real websites and run the browser app against each URL. They fail when automatic detection, metadata loading, or the first tile load breaks. Do not use live-only behavior as the sole regression coverage for a dezoomer; keep deterministic fixtures in [tests/dezoomers.spec.js](tests/dezoomers.spec.js) for protocol behavior, and use [tests/live-compat.spec.js](tests/live-compat.spec.js) to notice when real-world examples have changed.
+
+## Hosting
+
+Run `node scripts/build-site.mjs` to assemble `dist/`. Deploy it from the
+repository root to the `dezoomify-legacy` Cloudflare Pages project so Pages
+compiles `functions/proxy.js` alongside the static files.
 
 ## GPL
 > Copyright © 2011-2017 Lovasoa

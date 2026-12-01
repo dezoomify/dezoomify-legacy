@@ -105,7 +105,7 @@ h1 {
 }
 
 #urlform {
-	margin-top:50px;
+	margin-top:24px;
 	margin-bottom:25px;
 	padding-left:7%;
 	width:86%;
@@ -225,34 +225,26 @@ div[hidden] {
 	display: none;
 }
 
-#popup {
-	position: fixed;
-	bottom: 20px;
-	right: 20px;
-	box-sizing: border-box;
-	width: 320px;
-	max-width: calc(100% - 40px);
-	font-size: .8em;
-	background: linear-gradient(rgb(227, 222, 222), rgb(236, 231, 231));
-	box-shadow: 0 0 8px rgba(200, 200, 255, 0.5);
-	border-radius: 3px;
-	color: black;
-	border: 1px solid #a19797;
-	padding: 8px;
+.archive-notice {
+	background: #f0e2d9;
+	border-bottom: 1px solid #a19797;
+	padding: 16px 7%;
 }
 
-#popup > button {
-	float: right;
-	margin-left: 8px;
+.archive-notice h2 {
+	font-size: 1.25rem;
+	margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	#popup {
-		animation: slidein 1s;
-	}
+.archive-notice p {
+	margin: 6px 0 12px;
 }
 
-@keyframes slidein {
-	from { bottom: -500px; }
-	to { bottom: 20px; }
+.archive-notice a {
+	display: inline-block;
+	padding: 10px 14px;
+	border-radius: 4px;
+	background: #50352d;
+	color: white;
+	font-weight: bold;
 }
